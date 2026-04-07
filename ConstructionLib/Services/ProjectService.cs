@@ -31,6 +31,17 @@ namespace ConstructionLib.Services
             return await _projectRepository.GetAllAsync();
         }
 
+        public async Task<IEnumerable<Project>> GetProjectsForUserAsync(int? userId, UserRole role)
+        {
+            // Клиент видит только свои проекты
+            if (role == UserRole.Client && userId.HasValue)
+            {
+                return await _projectRepository.GetByClientIdAsync(userId.Value);
+            }
+            // Остальные роли видят все проекты
+            return await _projectRepository.GetAllAsync();
+        }
+
         public async Task<Project?> GetProjectByIdAsync(int id)
         {
             return await _projectRepository.GetByIdAsync(id);

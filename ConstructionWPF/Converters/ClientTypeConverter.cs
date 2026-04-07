@@ -1,11 +1,11 @@
-﻿using System;
+using System;
 using System.Globalization;
 using System.Windows.Data;
 using ConstructionLib.Models;
 
-namespace ConstructionWPF.Converters  // ✅ ПРОВЕРЬТЕ ЭТО!
+namespace ConstructionWPF.Converters
 {
-    public class ClientTypeConverter : IValueConverter  // ✅ public и IValueConverter
+    public class ClientTypeConverter : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {

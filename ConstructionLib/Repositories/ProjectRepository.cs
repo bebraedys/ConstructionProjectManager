@@ -24,6 +24,7 @@ namespace ConstructionLib.Repositories
                 .Include(p => p.Client)
                 .Include(p => p.GeneralContractor)
                 .Include(p => p.ProjectManager)
+                .OrderBy(p => p.Id)
                 .ToListAsync();
         }
 
@@ -44,7 +45,20 @@ namespace ConstructionLib.Repositories
                 .Include(p => p.Client)
                 .Include(p => p.GeneralContractor)
                 .Include(p => p.ProjectManager)
-                .Where(p => p.Status == ProjectStatus.Active)
+                .Where(p => p.Status == ProjectStatus.Active || p.Status == ProjectStatus.InProgress)
+                .OrderBy(p => p.Id)
+                .ToListAsync();
+        }
+
+        public async Task<IEnumerable<Project>> GetByClientIdAsync(int clientId)
+        {
+            return await _context.Projects
+                .Include(p => p.ProjectType)
+                .Include(p => p.Client)
+                .Include(p => p.GeneralContractor)
+                .Include(p => p.ProjectManager)
+                .Where(p => p.ClientId == clientId)
+                .OrderBy(p => p.Id)
                 .ToListAsync();
         }
 

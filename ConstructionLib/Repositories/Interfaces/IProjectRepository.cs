@@ -9,6 +9,7 @@ namespace ConstructionLib.Repositories.Interfaces
         Task<IEnumerable<Project>> GetAllAsync();
         Task<Project?> GetByIdAsync(int id);
         Task<IEnumerable<Project>> GetActiveAsync();
+        Task<IEnumerable<Project>> GetByClientIdAsync(int clientId);
         Task<Project> AddAsync(Project entity);
         Task<Project> UpdateAsync(Project entity);
         Task DeleteAsync(int id);

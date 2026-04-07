@@ -244,6 +244,12 @@ namespace ConstructionLib.Data
                 .HasForeignKey<SystemUser>(u => u.EmployeeId)
                 .OnDelete(DeleteBehavior.SetNull);
 
+            modelBuilder.Entity<SystemUser>()
+                .HasOne(u => u.Client)
+                .WithOne()
+                .HasForeignKey<SystemUser>(u => u.ClientId)
+                .OnDelete(DeleteBehavior.SetNull);
+
             // MaterialTransaction
             modelBuilder.Entity<MaterialTransaction>()
                 .HasOne(t => t.Material)
@@ -299,7 +305,14 @@ namespace ConstructionLib.Data
                 new Position { Id = 3, Name = "Прораб", Description = "Производитель работ", BaseSalary = 90000 },
                 new Position { Id = 4, Name = "Сметчик", Description = "Составитель смет", BaseSalary = 70000 },
                 new Position { Id = 5, Name = "Бухгалтер", Description = "Бухгалтер проекта", BaseSalary = 65000 },
-                new Position { Id = 6, Name = "Кладовщик", Description = "Ответственный за склад", BaseSalary = 50000 }
+                new Position { Id = 6, Name = "Кладовщик", Description = "Ответственный за склад", BaseSalary = 50000 },
+                new Position { Id = 7, Name = "Мастер участка", Description = "Мастер строительного участка", BaseSalary = 75000 },
+                new Position { Id = 8, Name = "Геодезист", Description = "Инженер-геодезист", BaseSalary = 70000 },
+                new Position { Id = 9, Name = "Электрик", Description = "Электромонтёр", BaseSalary = 60000 },
+                new Position { Id = 10, Name = "Сантехник", Description = "Слесарь-сантехник", BaseSalary = 55000 },
+                new Position { Id = 11, Name = "Сварщик", Description = "Сварщик", BaseSalary = 65000 },
+                new Position { Id = 12, Name = "Плотник", Description = "Плотник", BaseSalary = 55000 },
+                new Position { Id = 13, Name = "Каменщик", Description = "Каменщик", BaseSalary = 60000 }
             );
 
             // Типы работ

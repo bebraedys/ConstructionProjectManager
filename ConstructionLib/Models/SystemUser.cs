@@ -35,6 +35,12 @@ namespace ConstructionLib.Models
         public virtual Employee? Employee { get; set; }
 
         /// <summary>
+        /// Привязанный клиент (если роль Client)
+        /// </summary>
+        public int? ClientId { get; set; }
+        public virtual Client? Client { get; set; }
+
+        /// <summary>
         /// Роль
         /// </summary>
         public UserRole Role { get; set; } = UserRole.User;
@@ -49,7 +55,7 @@ namespace ConstructionLib.Models
         /// </summary>
         public DateTime? LastLoginAt { get; set; }
 
-        public DateTime CreatedAt { get; set; } = DateTime.Now;
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     }
 
     public enum UserRole
